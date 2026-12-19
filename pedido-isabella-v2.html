@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isabella, uma pergunta pra você</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff1e6; --ink:#2a0f1f; --wine:#6b1d3f; --pink:#ff6b9a; --font:"Baloo 2","Trebuchet MS","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);display:flex;justify-content:center;
+  padding:24px 16px 40px;padding-top:max(24px,env(safe-area-inset-top));padding-bottom:max(40px,env(safe-area-inset-bottom))}
+main{width:100%;max-width:460px;text-align:center}
+h1{font-size:clamp(1.9rem,8vw,2.6rem);line-height:1.05;margin:8px 0 0;font-weight:800}
+.scene{position:relative;max-width:340px;margin:10px auto 0}
+svg{width:100%;height:auto;display:block}
+.heart{position:absolute;top:0;left:50%;font-size:2.2rem;transform:translateX(-50%);animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,-10px) scale(1.12)}}
+h2{font-size:1.5rem;margin:18px 0 8px;font-weight:800;color:var(--wine)}
+ul{list-style:none;margin:0;padding:0;text-align:left}
+li{background:#fff;border-radius:16px;padding:10px 16px;margin:8px 0;font-size:1.1rem;font-weight:500;display:flex;gap:12px;align-items:center;box-shadow:0 2px 0 rgba(107,29,63,.15)}
+li span{font-size:1.5rem}
+.ask{font-size:1.7rem;font-weight:800;margin:24px 0 12px}
+.btns{position:relative;height:120px;display:flex;flex-direction:column;align-items:center;gap:12px}
+button{font:inherit;font-weight:700;font-size:1.2rem;border:0;border-radius:999px;padding:12px 30px;cursor:pointer;min-width:210px}
+button:focus-visible{outline:3px solid #e8a93c;outline-offset:3px}
+#sim{background:var(--pink);color:#fff;box-shadow:0 5px 0 #c93d70}
+#sim:active{transform:translateY(3px);box-shadow:0 2px 0 #c93d70}
+#nao{background:transparent;color:var(--wine);border:2px solid var(--wine);font-size:1rem;padding:8px 22px;min-width:0;transition:transform .25s}
+#yes{display:none}
+#yes h2{font-size:2.2rem;color:var(--ink)}
+#yes p{font-size:1.2rem;margin:0}
+.fall{position:fixed;top:-40px;font-size:1.6rem;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.heart{animation:none}.fall{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Isabella, tenho uma pergunta pra você</h1>
+
+  <div class="scene">
+    <div class="heart" aria-hidden="true">💖</div>
+    <svg viewBox="0 0 400 330" role="img" aria-label="Duas silhuetas pretas se abraçando" fill="#111">
+      <!-- corpos -->
+      <path d="M70 330 C70 250 105 215 145 215 C185 215 215 250 215 330 Z"/>
+      <path d="M185 330 C185 250 215 215 255 215 C295 215 330 250 330 330 Z"/>
+      <!-- cabeças inclinadas uma pra outra -->
+      <circle cx="160" cy="150" r="46"/>
+      <circle cx="242" cy="150" r="46"/>
+      <rect x="145" y="185" width="26" height="40" rx="12"/>
+      <rect x="230" y="185" width="26" height="40" rx="12"/>
+      <!-- braços do abraço, com contorno claro para aparecerem -->
+      <g fill="none" stroke-linecap="round">
+        <path d="M150 262 C185 292 245 295 292 268" stroke="#fff1e6" stroke-width="34"/>
+        <path d="M150 262 C185 292 245 295 292 268" stroke="#111" stroke-width="26"/>
+        <path d="M250 268 C215 298 160 300 108 272" stroke="#fff1e6" stroke-width="34"/>
+        <path d="M250 268 C215 298 160 300 108 272" stroke="#111" stroke-width="26"/>
+      </g>
+      <circle cx="294" cy="267" r="14"/><circle cx="106" cy="271" r="14"/>
+    </svg>
+  </div>
+
+  <h2>Como eu sou</h2>
+  <ul>
+    <li><span>🤗</span>Sou grudento</li>
+    <li><span>⭐</span>Só deixo você como prioridade</li>
+    <li><span>🧠</span>Acho você muito inteligente</li>
+    <li><span>😌</span>Não sou ciumento</li>
+    <li><span>⚡</span>Respondo na hora</li>
+    <li><span>💜</span>Sempre vou te tratar como prioridade</li>
+  </ul>
+
+  <div id="ask">
+    <p class="ask">Você quer namorar comigo?</p>
+    <div class="btns">
+      <button id="sim">Sim 💖</button>
+      <button id="nao">Deixa eu pensar...</button>
+    </div>
+  </div>
+
+  <div id="yes" role="status">
+    <h2>Ela disse sim! 🎉</h2>
+    <p>Caio e Isabella, juntos 💜</p>
+  </div>
+</main>
+
+<script>
+var nao=document.getElementById('nao'), sim=document.getElementById('sim');
+function fugir(e){
+  if(e) e.preventDefault();
+  nao.style.transform='translate('+((Math.random()-.5)*220)+'px,'+((Math.random()-.2)*110)+'px)';
+}
+nao.addEventListener('pointerenter',fugir);
+nao.addEventListener('pointerdown',fugir);
+nao.addEventListener('click',fugir);
+sim.addEventListener('click',function(){
+  document.getElementById('ask').style.display='none';
+  document.getElementById('yes').style.display='block';
+  var e=['💖','💜','✨','🌹','💕'];
+  for(var i=0;i<40;i++){
+    var s=document.createElement('span');
+    s.className='fall'; s.textContent=e[i%e.length];
+    s.style.left=Math.random()*100+'vw';
+    s.style.animationDuration=(3+Math.random()*3)+'s';
+    s.style.animationDelay=(Math.random()*1.5)+'s';
+    document.body.appendChild(s);
+    setTimeout(function(el){el.remove()},9000,s);
+  }
+});
+</script>
+</body>
+</html>
